@@ -5,6 +5,7 @@ import { useSearchParams } from "react-router-dom";
 import { formatPrice } from "../Utils/Currency";
 
 function ProductListing() {
+     const [SearchParams, setSearchParams] = useSearchParams();
     const [Products, setProducts] = useState([]);
     const [Search, setSearch] = useState("");
     const [priceMin, setPriceMin] = useState(0);
@@ -15,10 +16,14 @@ function ProductListing() {
     const [brands, setBrands] = useState([]);
     const [showAllCategories, setShowAllCategories] = useState(false);
     const [showAllBrands, setShowAllBrands] = useState(false);
-    const [selectedCategories, setSelectedCategories] = useState([]);
+
+    const [selectedCategories, setSelectedCategories] = useState(()=>{
+     const category = SearchParams.get("category");
+     return category ? [category] :[];
+    });
+
     const [selectedBrands, setSelectedBrands] = useState([]);
     const [isPageLoading, setIsPageLoading] = useState(false);
-    const [SearchParams, setSearchParams] = useSearchParams();
     const [filtersOpen, setFiltersOpen] = useState(false);
     const [currentPage, setCurrentPage] = useState(() => {
         const page = Number(SearchParams.get("page")) || 1;

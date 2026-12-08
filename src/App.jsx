@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import ProductListing from "./components/ProductListing";
 import ProductDetails from "./components/ProductDetails";
 import Header from "./components/Header";
+import Home from "./Pages/Home";
 import Footer from "./components/Footer";
 import { CartProvider } from "./Context/CartContext";
 import Signup from "./Pages/Signup";
@@ -31,7 +32,8 @@ function AppLayout() {
       {!isShippingPage && !isAdminPage && <Header />}
 
       <Routes>
-        <Route path="/" element={<ProductListing />} />
+        <Route path="/" element={<Home/>}/>
+        <Route path="/products" element={<ProductListing />} />
         <Route path="/products/:slug" element={<ProductDetails />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/login" element={<Login />} />
