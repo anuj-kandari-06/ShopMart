@@ -1131,11 +1131,5 @@ app.get("/api/my-orders", async (req, res) => {
     }
 });
 
-app.use(async(req, res, next)=>{
-    try{
-        await connectDB();
-        next();
-    }catch (error) { res.status(500).json({ message : "Database connection failed"}); }
-});
 export default app;
 
