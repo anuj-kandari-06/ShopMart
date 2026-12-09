@@ -5,7 +5,7 @@ import { useSearchParams } from "react-router-dom";
 import { formatPrice } from "../Utils/Currency";
 
 function ProductListing() {
-     const [SearchParams, setSearchParams] = useSearchParams();
+    const [SearchParams, setSearchParams] = useSearchParams();
     const [Products, setProducts] = useState([]);
     const [Search, setSearch] = useState("");
     const [priceMin, setPriceMin] = useState(0);
@@ -17,9 +17,9 @@ function ProductListing() {
     const [showAllCategories, setShowAllCategories] = useState(false);
     const [showAllBrands, setShowAllBrands] = useState(false);
 
-    const [selectedCategories, setSelectedCategories] = useState(()=>{
-     const category = SearchParams.get("category");
-     return category ? [category] :[];
+    const [selectedCategories, setSelectedCategories] = useState(() => {
+        const category = SearchParams.get("category");
+        return category ? [category] : [];
     });
 
     const [selectedBrands, setSelectedBrands] = useState([]);
@@ -199,47 +199,61 @@ function ProductListing() {
                 <meta name="robots" content="index,follow" />
             </Helmet>
 
-            <h1 className="mb-6 text-center text-2xl font-bold sm:mb-8 sm:text-3xl">
-                Product Listing
-            </h1>
+            <div className="mb-6 rounded-2xl border border-blue-100 bg-white p-4 shadow-sm sm:mb-8 sm:p-6">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                        <h1 className="text-2xl font-bold tracking-tight text-slate-800 sm:text-3xl">Explore Products</h1>
+                        <p className="mt-1 text-sm text-slate-500">Find the perfect products for your everyday needs.</p>
+                    </div>
 
-            <div className="mb-5 flex justify-center sm:mb-6">
-                <div className="relative w-full max-w-lg">
-                    <i className="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"></i>
+                    <div className="relative w-full sm:w-80">
+                        <i className="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
 
-                    <input
-                        type="text"
-                        placeholder="Search Product....."
-                        value={Search}
-                        onChange={(e) => {
-                            setSearch(e.target.value);
-                            setCurrentPage(1);
-                        }}
-                        className="w-full rounded-lg border border-gray-300 py-3 pl-11 pr-4 outline-none focus:ring-2 focus:ring-blue-500"
-                    />
+                        <input
+                            type="text"
+                            placeholder="Search Product....."
+                            value={Search}
+                            onChange={(e) => {
+                                setSearch(e.target.value);
+                                setCurrentPage(1);
+                            }}
+                            className="w-full rounded-xl border border-slate-200 py-3 pl-11 pr-4 bg-slate-50 outline-none text-sm focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100" />
+                    </div>
                 </div>
             </div>
 
-            <div className="mb-4 flex items-center justify-between md:hidden">
-                <p className="text-sm text-gray-600">
-                    {filteredProducts.length} products
-                </p>
-
+            <div className="mb-5 flex items-center justify-between gap-3 md:hidden">
+                <div className="rounded-xl border border-blue-100 bg-white px-4 py-2.5 shadow-sm">
+                    <p className="text-xs text-slate-500">Available Products</p>
+                    <p className="text-lg font-bold text-slate-800">
+                        {filteredProducts.length} <span className="text-xs font-medium text-slate-500">Products</span></p>
+                </div>
                 <button
                     type="button"
                     onClick={() => setFiltersOpen(!filtersOpen)}
                     aria-expanded={filtersOpen}
-                    className="flex items-center gap-2 rounded-lg border border-gray-300 px-4 py-2 font-medium text-gray-700 hover:border-blue-500 hover:text-blue-600"
-                >
+                    className={`inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold shadow-sm transition ${filtersOpen ? "bg-slate-800 text-white" : "bg-blue-600 text-white hover:bg-blue-700"}`}>
+
                     <i className={`fa-solid ${filtersOpen ? "fa-xmark" : "fa-sliders"}`}></i>
-                    {filtersOpen ? "Hide Filters" : "Filters"}
+                    {filtersOpen ? "Hide Filters" : " Show Filters"}
                 </button>
             </div>
 
             <div className="flex min-w-0 flex-col gap-5 md:flex-row md:items-start md:gap-6">
-                <aside className={`${filtersOpen ? "block" : "hidden"} h-fit w-full min-w-0 self-start rounded-lg border border-gray-200 p-4 sm:p-5 md:block md:w-64 md:shrink-0`}>
-                    <div className="flex items-center justify-between">
-                        <h2 className="text-lg font-bold">Filters</h2>
+                <aside className={`${filtersOpen ? "block" : "hidden"} h-fit w-full min-w-0 self-start rounded-2xl border border-blue-100 bg-white p-4 shadow-sm sm:p-5 md:sticky md:w-64 md:top-5 md:block md:shrink-0`}>
+                    <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+                        <div className="flex items-center gap-2">
+
+                            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                                <i className="fa-solid fa-sliders"></i>
+                            </span>
+
+                            <div>
+                                <h2 className="font-bold text-slate-800">Filters</h2>
+                                <p className="text-xs text-slate-500">Refine your products</p>
+                            </div>
+
+                        </div>
 
                         <button
                             type="button"
@@ -250,31 +264,39 @@ function ProductListing() {
                                 setPriceMax(maxPrice);
                                 setCurrentPage(1);
                             }}
-                            className="text-sm font-medium text-blue-600 hover:text-blue-800"
+                            className="text-xs font-semibold text-blue-600 transition hover:text-blue-800"
                         >
                             Clear All
                         </button>
                     </div>
 
-                    <div className="mt-6 border-t border-gray-200 pt-5">
+                    <div className="mt-5 border-t border-slate-100 pt-5">
                         <div className="mb-4 flex items-center justify-between">
-                            <h3 className="font-bold text-gray-800">Category</h3>
-
-                            {showAllCategories && (
-                                <button
-                                    type="button"
-                                    onClick={() => setShowAllCategories(false)}
-                                    className="text-xl text-gray-500 hover:text-blue-500"
-                                    aria-label="Collapse categories"
-                                >
-                                    <i className="fa-solid fa-xmark"></i>
-                                </button>
-                            )}
+                            <div>
+                                <h3 className="text-sm font-bold text-slate-800">Categories</h3>
+                                <p className="mt-1 text-xs text-slate-500">Browse by category</p>
+                            </div>
+                            <div className="flex items-center gap-2">
+                                <span className="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-600">
+                                    {selectedCategories.length} Selected
+                                </span>
+                                {showAllCategories && (
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowAllCategories(false)}
+                                        aria-label="Collapse categories"
+                                        className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-400 transition hover:bg-blue-50 hover:text-blue-600"
+                                    >
+                                        <i className="fa-solid fa-xmark"></i>
+                                    </button>
+                                )}
+                            </div>
                         </div>
 
                         <div className={`space-y-3 ${showAllCategories ? "max-h-64 overflow-y-auto pr-2" : ""}`}>
                             {visibleCategories.slice(0, showAllCategories ? visibleCategories.length : 8).map((category) => (
-                                <label key={category} className="flex items-start gap-3 text-sm text-gray-700">
+
+                                <label key={category} className="flex cursor-pointer items-center gap-3 rounded-lg px-2 py-1.5 text-sm text-slate-600 transition hover:bg-blue-50 hover:text-blue-700">
                                     <input
                                         type="checkbox"
                                         checked={selectedCategories.includes(category)}
@@ -286,46 +308,52 @@ function ProductListing() {
                                             }
                                             setCurrentPage(1);
                                         }}
-                                        className="mt-1 shrink-0 accent-blue-500"
+                                        className="h-4 w-4 shrink-0 cursor-pointer accent-blue-600"
                                     />
-
-                                    <span className="capitalize break-words">
-                                        {category.replace("-", " ")}
-                                    </span>
+                                    <span className="capitalize break-word">
+                                        {category.replace("-", " ")}</span>
                                 </label>
                             ))}
                         </div>
-
                         {!showAllCategories && visibleCategories.length > 8 && (
                             <button
                                 type="button"
                                 onClick={() => setShowAllCategories(true)}
-                                className="mt-4 text-sm font-medium text-blue-500 hover:text-blue-700"
+                                className=" mt-3 text-xs font-semibold text-blue-600 hover:text-blue-800"
+                                aria-label="Collapse categories"
                             >
-                                +{visibleCategories.length - 8} more
+                                View all +
+                                {visibleCategories.length - 8}{" "}categories
                             </button>
                         )}
                     </div>
 
-                    <div className="mt-6 border-t border-gray-200 pt-5">
-                        <div className="mb-4 flex items-center justify-between">
-                            <h3 className="font-bold text-gray-800">Brand</h3>
-
-                            {showAllBrands && (
-                                <button
-                                    type="button"
-                                    onClick={() => setShowAllBrands(false)}
-                                    className="text-xl text-gray-500 hover:text-blue-500"
-                                    aria-label="Collapse brands"
-                                >
-                                    <i className="fa-solid fa-xmark"></i>
-                                </button>
-                            )}
+                    <div className="mt-5 border-t border-slate-100 pt-5">
+                        <div className="mb-4 flex items-start justify-between gap-2">
+                            <div className="min-w-0">
+                                <h3 className="text-sm font-bold text-slate-800">Brands</h3>
+                                <p className="mt-1 text-xs text-slate-500 leading-4">Choose your preferred brand</p>
+                            </div>
+                            <div className="flex shrink-0 items-center gap-2">
+                                <span className="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-600 whitespace-normal">
+                                    {selectedBrands.length} Selected
+                                </span>
+                                {showAllBrands && (
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowAllBrands(false)}
+                                        aria-label="Collapse brands"
+                                        className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-400 transition hover:bg-blue-50 hover:text-blue-600"
+                                    >
+                                        <i className="fa-solid fa-xmark"></i>
+                                    </button>
+                                )}
+                            </div>
                         </div>
 
                         <div className={`space-y-3 ${showAllBrands ? "max-h-64 overflow-y-auto pr-2" : ""}`}>
                             {visibleBrands.slice(0, showAllBrands ? visibleBrands.length : 8).map((brand) => (
-                                <label key={brand} className="flex items-start gap-3 text-sm text-gray-700">
+                                <label key={brand} className="flex cursor-pointer items-center gap-3 rounded-lg px-2 py-1.5 text-sm text-slate-600 transition hover:bg-blue-50 hover:text-blue-700">
                                     <input
                                         type="checkbox"
                                         checked={selectedBrands.includes(brand)}
@@ -337,83 +365,76 @@ function ProductListing() {
                                             }
                                             setCurrentPage(1);
                                         }}
-                                        className="mt-1 shrink-0 accent-blue-500"
+                                        className="h-4 w-4 shrink-0 cursor-pointer accent-blue-600"
                                     />
-
                                     <span className="break-words">{brand}</span>
                                 </label>
                             ))}
                         </div>
-
                         {!showAllBrands && visibleBrands.length > 8 && (
                             <button
                                 type="button"
                                 onClick={() => setShowAllBrands(true)}
-                                className="mt-4 text-sm font-medium text-blue-500 hover:text-blue-700"
+                                className="mt-3 text-xs font-semibold text-blue-600 hover:text-blue-800"
                             >
-                                +{visibleBrands.length - 8} more
+                                View all +{visibleBrands.length - 8}{" "}brands
                             </button>
                         )}
                     </div>
 
-                    <div className="mt-6 border-t border-gray-200 pt-5">
-                        <h3 className="mb-5 font-bold text-gray-800">PRICE</h3>
+                    <div className="mt-5 border-t border-slate-100 pt-5">
+                        <h3 className="mb-4 text-sm font-bold text-slate-800">Price Range</h3>
 
-                        <div className="mb-4 grid grid-cols-2 gap-3">
+                        <div className="mb-5 grid grid-cols-2 gap-3">
                             <div>
-                                <label className="mb-1 block text-xs text-gray-600">
-                                    Min Price
-                                </label>
-
-                                <input
-                                    type="number"
-                                    value={priceMin}
-                                    min={minPrice}
-                                    max={priceMax}
-                                    onChange={(e) => {
-                                        if (e.target.value === "") return;
-
-                                        const value = Number(e.target.value);
-
-                                        if (value >= minPrice && value <= priceMax) {
-                                            setPriceMin(value);
-                                            setCurrentPage(1);
-                                        }
-                                    }}
-                                    className="w-full min-w-0 rounded-md border border-gray-300 px-2 py-2 text-sm outline-none focus:border-blue-500"
-                                />
+                                <label className="mb-1.5 block text-xs font-medium text-slate-500">Minimum Price</label>
+                                <div className="relative">
+                                    <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400">₹</span>
+                                    <input
+                                        type="number"
+                                        value={priceMin}
+                                        min={minPrice}
+                                        max={priceMax}
+                                        onChange={(e) => {
+                                            if (e.target.value === "") return;
+                                            const value = Number(e.target.value);
+                                            if (value >= minPrice && value <= priceMax) {
+                                                setPriceMin(value);
+                                                setCurrentPage(1);
+                                            }
+                                        }}
+                                        className="w-full min-w-0 rounded-lg border border-slate-200 bg-slate-50 py-2.5 pl-6 pr-2 text-sm font-medium text-slate-700 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100"
+                                    />
+                                </div>
                             </div>
 
                             <div>
-                                <label className="mb-1 block text-xs text-gray-600">
-                                    Max Price
-                                </label>
-
-                                <input
-                                    type="number"
-                                    value={priceMax}
-                                    min={priceMin}
-                                    max={maxPrice}
-                                    onChange={(e) => {
-                                        if (e.target.value === "") return;
-
-                                        const value = Number(e.target.value);
-
-                                        if (value >= priceMin && value <= maxPrice) {
-                                            setPriceMax(value);
-                                            setCurrentPage(1);
-                                        }
-                                    }}
-                                    className="w-full min-w-0 rounded-md border border-gray-300 px-2 py-2 text-sm outline-none focus:border-blue-500"
-                                />
+                                <label className="mb-1.5 block text-xs font-medium text-slate-500">Maximum Price</label>
+                                <div className="relative">
+                                    <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400">₹</span>
+                                    <input
+                                        type="number"
+                                        value={priceMax}
+                                        min={priceMin}
+                                        max={maxPrice}
+                                        onChange={(e) => {
+                                            if (e.target.value === "") return;
+                                            const value = Number(e.target.value);
+                                            if (value >= priceMin && value <= maxPrice) {
+                                                setPriceMax(value);
+                                                setCurrentPage(1);
+                                            }
+                                        }}
+                                        className="w-full min-w-0 rounded-lg border border-slate-200 bg-slate-50 py-2.5 pl-6 pr-2 text-sm font-medium text-slate-700 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100"
+                                    />
+                                </div>
                             </div>
                         </div>
 
                         <div className="relative flex h-5 items-center">
-                            <div className="absolute h-1 w-full rounded-full bg-gray-200"></div>
-
+                            <div className="absolute h-1.5 w-full rounded-full bg-slate-200"></div>
                             <div
-                                className="absolute h-1 rounded-full bg-blue-500"
+                                className="absolute h-1.5 rounded-full bg-blue-600"
                                 style={{
                                     left: `${((priceMin - minPrice) / (maxPrice - minPrice || 1)) * 100}%`,
                                     right: `${100 - ((priceMax - minPrice) / (maxPrice - minPrice || 1)) * 100}%`
@@ -427,7 +448,6 @@ function ProductListing() {
                                 value={priceMin}
                                 onChange={(e) => {
                                     const value = Number(e.target.value);
-
                                     if (value <= priceMax) {
                                         setPriceMin(value);
                                         setCurrentPage(1);
@@ -444,7 +464,6 @@ function ProductListing() {
                                 value={priceMax}
                                 onChange={(e) => {
                                     const value = Number(e.target.value);
-
                                     if (value >= priceMin) {
                                         setPriceMax(value);
                                         setCurrentPage(1);
@@ -455,25 +474,48 @@ function ProductListing() {
                             />
                         </div>
 
-                        <p className="mt-4 break-words text-sm font-semibold text-gray-800">
-                            {formatPrice(priceMin, "INR")} - {formatPrice(priceMax, "INR")}
-                        </p>
+                        <div className="mt-4 flex items-center justify-between gap-2">
+                            <span className="text-xs text-slate-500">Selected Range</span>
+                            <span className="text-sm font-bold text-blue-600">
+                                {formatPrice(priceMin, "INR")} - {formatPrice(priceMax, "INR")}
+                            </span>
+                        </div>
                     </div>
-                </aside>
+                </aside >
 
                 <div className="min-w-0 flex-1">
-                    <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-6">
+                    <div className="grid grid-cols-2 items-stretch gap-3 sm:gap-5 lg:grid-cols-4 lg:gap-6">
                         {isFiltering || isPageLoading ? (
-                            <div className="col-span-full flex h-[400px] flex-col items-center justify-center">
-                                <i className="fa-solid fa-spinner fa-spin text-3xl text-blue-600"></i>
-                                <p className="mt-3 font-medium text-gray-600">
-                                    Loading Products....
-                                </p>
+                            <div className="col-span-full flex min-h-[350px] flex-col items-center justify-center rounded-2xl border border-blue-100 bg-white p-8 shadow-sm">
+                                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-blue-50">
+                                    <i className="fa-solid fa-spinner fa-spin text-2xl text-blue-600"></i>
+                                </div>
+                                <h3 className="mt-5 text-lg font-bold text-slate-800">Loading Products</h3>
+                                <p className="mt-1 text-sm text-slate-500">Please wait while we find the best products for you.</p>
                             </div>
                         ) : filteredProducts.length === 0 ? (
-                            <p className="col-span-full mt-8 text-center text-gray-500">
-                                No Products found.
-                            </p>
+                            <div className="col-span-full flex min-h-[350px] flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white px-5 py-10 text-center shadow-sm">
+                                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-blue-50">
+                                    <i className="fa-solid fa-box-open text-2xl text-blue-500"></i>
+                                </div>
+                                <h3 className="mt-5 text-lg font-bold text-slate-800">No Products Found</h3>
+                                <p className="mt-2 max-w-sm text-sm text-slate-500">We couldn't find any products matching your search or selected filters.</p>
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setSearch("");
+                                        setSelectedCategories([]);
+                                        setSelectedBrands([]);
+                                        setPriceMin(minPrice);
+                                        setPriceMax(maxPrice);
+                                        setCurrentPage(1);
+                                    }}
+                                    className="mt-5 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
+                                >
+                                    <i className="fa-solid fa-rotate-left mr-2"></i>
+                                    Clear Filters
+                                </button>
+                            </div>
                         ) : (
                             currentProducts.map((product) => (
                                 <ProductCard key={product.id} product={product} />
@@ -482,29 +524,27 @@ function ProductListing() {
                     </div>
 
                     {totalPages > 1 && (
-                        <div className="mt-10 flex min-h-[40px] flex-wrap items-center justify-center gap-2">
+                        <div className="mt-10 flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-blue-100 bg-white p-4 shadow-sm sm:gap-3">
                             <button
                                 type="button"
                                 onClick={() => gotToPage(currentPage - 1)}
                                 disabled={currentPage === 1}
-                                className="rounded-lg border px-3 py-2 text-sm hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40 sm:px-4"
+                                className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold text-slate-600 transition hover:border-blue-500 hover:bg-blue-50 hover:text-blue-600 disabled:cursor-not-allowed disabled:opacity-40 sm:px-4"
                             >
-                                <i className="fa-solid fa-chevron-left sm:mr-2"></i>
+                                <i className="fa-solid fa-chevron-left"></i>
                                 <span className="hidden sm:inline">Previous</span>
                             </button>
 
                             {getPageNumbers().map((page, index) =>
                                 page === "..." ? (
-                                    <span key={`dots-${index}`} className="px-1 py-2 text-gray-500 sm:px-2">
-                                        ...
-                                    </span>
+                                    <span key={`dots-${index}`} className="px-1 text-slate-400">...</span>
                                 ) : (
                                     <button
                                         type="button"
                                         key={page}
                                         onClick={() => gotToPage(page)}
                                         aria-current={currentPage === page ? "page" : undefined}
-                                        className={`min-w-9 rounded-lg border px-2.5 py-2 text-sm font-semibold transition sm:min-w-10 sm:px-3 ${currentPage === page ? "border-blue-600 bg-blue-600 text-white shadow-sm" : "border-gray-300 bg-white text-gray-700 hover:border-blue-500 hover:bg-blue-50"}`}
+                                        className={`min-w-10 rounded-xl border px-3 py-2.5 text-sm font-bold transition ${currentPage === page ? "border-blue-600 bg-blue-600 text-white shadow-md shadow-blue-100" : "border-slate-200 bg-white text-slate-600 hover:border-blue-500 hover:bg-blue-50 hover:text-blue-600"}`}
                                     >
                                         {page}
                                     </button>
@@ -515,10 +555,10 @@ function ProductListing() {
                                 type="button"
                                 onClick={() => gotToPage(currentPage + 1)}
                                 disabled={currentPage === totalPages}
-                                className="rounded-lg border px-3 py-2 text-sm hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40 sm:px-4"
+                                className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold text-slate-600 transition hover:border-blue-500 hover:bg-blue-50 hover:text-blue-600 disabled:cursor-not-allowed disabled:opacity-40 sm:px-4"
                             >
                                 <span className="hidden sm:inline">Next</span>
-                                <i className="fa-solid fa-chevron-right sm:ml-2"></i>
+                                <i className="fa-solid fa-chevron-right"></i>
                             </button>
                         </div>
                     )}

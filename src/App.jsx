@@ -3,6 +3,8 @@ import ProductListing from "./components/ProductListing";
 import ProductDetails from "./components/ProductDetails";
 import Header from "./components/Header";
 import Home from "./Pages/Home";
+import About from "./Pages/About";
+import Contact from "./Pages/Contact";
 import Footer from "./components/Footer";
 import { CartProvider } from "./Context/CartContext";
 import Signup from "./Pages/Signup";
@@ -33,6 +35,8 @@ function AppLayout() {
 
       <Routes>
         <Route path="/" element={<Home/>}/>
+        <Route path="/about" element={<About/>}/>
+        <Route path="/contact" element={<Contact/>}/>
         <Route path="/products" element={<ProductListing />} />
         <Route path="/products/:slug" element={<ProductDetails />} />
         <Route path="/signup" element={<Signup />} />

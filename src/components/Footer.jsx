@@ -1,61 +1,71 @@
 function Footer() {
     return (
-        <footer className="bg-gray-900 text-gray-300 mt-8 sm:mt-12">
-            <div className="max-w-7xl mx-auto px-4 sm:px-5 py-8 sm:py-10">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+        <footer className="bg-[#f1f6ff] text-slate-600 mt-10 sm:mt-14 border-t border-blue-100">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 md:gap-12">
                     <div>
-                        <h2 className="text-2xl font-bold text-white mb-3">
-                            ShopMart
+                        <h2 className="text-2xl font-extrabold text-blue-700 mb-3">
+                            ShopMart<span className="text-slate-800">.</span>
                         </h2>
-                        <p className="text-sm leading-6 max-w-sm">
+                        <p className="text-sm leading-7 max-w-sm text-slate-500">
                             Discover quality products at great prices.
-                            Shop your favourites in one place.
+                            Shop your favourites in one place with a smooth
+                            and reliable shopping experience.
                         </p>
                     </div>
+
                     <div>
-                        <h3 className="text-lg font-semibold text-white mb-3">
+                        <h3 className="text-base font-bold text-slate-800 mb-4">
                             Quick Links
                         </h3>
-                        <ul className="space-y-3">
+                        <ul className="space-y-3 text-sm">
                             <li>
-                                <a href="/" className="hover:text-white transition-colors">
+                                <a href="/" className="hover:text-blue-600 transition-colors">
                                     Home
                                 </a>
                             </li>
                             <li>
-                                <a href="/" className="hover:text-white transition-colors">
+                                <a href="/products" className="hover:text-blue-600 transition-colors">
                                     Products
                                 </a>
                             </li>
                             <li>
-                                <a href="/" className="hover:text-white transition-colors">
+                                <a href="/about" className="hover:text-blue-600 transition-colors">
+                                   About
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/contact" className="hover:text-blue-600 transition-colors">
                                     Contact
                                 </a>
                             </li>
                         </ul>
                     </div>
+
                     <div>
-                        <h3 className="text-lg font-semibold text-white mb-3">
+                        <h3 className="text-base font-bold text-slate-800 mb-4">
                             Follow Us
                         </h3>
-                        <div className="flex gap-5 text-2xl">
-                            <a href="/" aria-label="Facebook" className="hover:text-white transition-colors">
+                        <div className="flex gap-3">
+                            <a href="/" aria-label="Facebook" className="w-10 h-10 flex items-center justify-center rounded-full bg-white text-blue-600 shadow-sm border border-blue-100 hover:bg-blue-600 hover:text-white transition-all">
                                 <i className="fa-brands fa-facebook"></i>
                             </a>
-                            <a href="/" aria-label="Instagram" className="hover:text-white transition-colors">
+                            <a href="/" aria-label="Instagram" className="w-10 h-10 flex items-center justify-center rounded-full bg-white text-blue-600 shadow-sm border border-blue-100 hover:bg-blue-600 hover:text-white transition-all">
                                 <i className="fa-brands fa-instagram"></i>
                             </a>
-                            <a href="/" aria-label="Twitter" className="hover:text-white transition-colors">
+                            <a href="/" aria-label="Twitter" className="w-10 h-10 flex items-center justify-center rounded-full bg-white text-blue-600 shadow-sm border border-blue-100 hover:bg-blue-600 hover:text-white transition-all">
                                 <i className="fa-brands fa-twitter"></i>
                             </a>
                         </div>
                     </div>
                 </div>
-                <div className="border-t border-gray-700 mt-8 pt-5 text-center text-xs sm:text-sm">
+
+                <div className="border-t border-blue-100 mt-9 pt-5 text-center text-xs sm:text-sm text-slate-500">
                     © {new Date().getFullYear()} ShopMart. All rights reserved.
                 </div>
             </div>
         </footer>
     );
 }
+
 export default Footer;

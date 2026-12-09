@@ -25,9 +25,7 @@ function AdminProducts() {
     const term = searchTerm.trim().toLowerCase();
 
     const matchingCategoryNames = categories
-        .filter(category =>
-            category._id?.toLowerCase().includes(term)
-        )
+        .filter(category => category._id?.toLowerCase().includes(term))
         .map(category => category.name.toLowerCase());
 
     const filteredProducts = products.filter(product => {
@@ -42,9 +40,7 @@ function AdminProducts() {
             product.id
         ].some(value =>
             String(value ?? "").toLowerCase().includes(term)
-        ) || matchingCategoryNames.includes(
-            product.category?.toLowerCase()
-        );
+        ) || matchingCategoryNames.includes(product.category?.toLowerCase());
     });
 
     const handleChange = (e) => {
@@ -208,33 +204,49 @@ function AdminProducts() {
         fetchProducts();
     }, []);
 
-    if (loading) return <p>Loading products...</p>;
+    const inputClass = "w-full border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-50 placeholder:text-slate-400";
+    const labelClass = "block text-sm font-semibold text-slate-700 mb-2";
+
+    if (loading) {
+        return (
+            <div className="flex items-center justify-center min-h-64">
+                <div className="text-center">
+                    <i className="fa-solid fa-spinner fa-spin text-3xl text-blue-600"></i>
+                    <p className="text-slate-500 mt-3">Loading products...</p>
+                </div>
+            </div>
+        );
+    }
 
     return (
-        <div>
-            <div className="flex justify-between items-center mb-6">
+        <div className="space-y-6">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-3xl font-bold text-gray-800">Products</h1>
-                    <p className="text-gray-500 mt-1">Manage your products</p>
+                    <h1 className="text-2xl md:text-3xl font-bold text-slate-800">
+                        Products
+                    </h1>
+                    <p className="text-slate-500 mt-1 text-sm">
+                        Manage your store products, prices and inventory.
+                    </p>
                 </div>
 
                 <div className="flex items-center gap-3">
-                    <div className={`flex items-center transition-all duration-300 overflow-hidden ${searchOpen ? "w-64 opacity-100" : "w-11 opacity-100"}`}>
+                    <div className={`flex items-center transition-all duration-300 overflow-hidden ${searchOpen ? "flex-1 sm:w-72" : "w-11"}`}>
                         {searchOpen && (
                             <input
                                 type="text"
                                 autoFocus
                                 value={searchTerm}
                                 onChange={e => setSearchTerm(e.target.value)}
-                                placeholder="Search by Product ID, Category ID, name..."
-                                className="w-full px-4 py-3 border border-gray-200 rounded-lg outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100 text-sm"
+                                placeholder="Search product, ID, category..."
+                                className="w-full min-w-0 px-4 py-3 border border-slate-200 rounded-xl outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-50 text-sm bg-white"
                             />
                         )}
 
                         <button
                             type="button"
                             onClick={() => setSearchOpen(!searchOpen)}
-                            className={`shrink-0 w-11 h-11 flex items-center justify-center rounded-lg border transition-all duration-200 ${searchOpen ? "hidden" : "border-gray-200 text-gray-600 hover:bg-purple-50 hover:text-purple-600"}`}
+                            className={`shrink-0 w-11 h-11 flex items-center justify-center rounded-xl border transition ${searchOpen ? "hidden" : "border-slate-200 bg-white text-slate-600 hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200"}`}
                             title="Search products"
                         >
                             <i className="fa-solid fa-magnifying-glass"></i>
@@ -247,241 +259,299 @@ function AdminProducts() {
                             resetForm();
                             setIsModalOpen(true);
                         }}
-                        className="bg-purple-600 hover:bg-purple-700 text-white px-5 py-3 rounded-md transition-colors"
+                        className="shrink-0 flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 sm:px-5 py-3 rounded-xl text-sm font-semibold shadow-sm shadow-blue-200 transition"
                     >
-                        Add product
+                        <i className="fa-solid fa-plus"></i>
+                        <span>Add Product</span>
                     </button>
                 </div>
             </div>
 
-            <div className="bg-white rounded-lg shadow-sm overflow-x-auto">
-                <table className="w-full text-left">
-                    <thead className="bg-gray-100">
-                        <tr>
-                            <th className="p-4">Product</th>
-                            <th className="p-4">Category</th>
-                            <th className="p-4">Price</th>
-                            <th className="p-4">Stock</th>
-                            <th className="p-4">Actions</th>
-                        </tr>
-                    </thead>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="bg-white border border-blue-100 rounded-2xl p-5 shadow-sm">
+                    <div className="flex items-center justify-between">
+                        <div>
+                            <p className="text-sm text-slate-500 font-medium">Total Products</p>
+                            <h2 className="text-2xl font-bold text-slate-800 mt-2">{products.length}</h2>
+                        </div>
+                        <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl">
+                            <i className="fa-solid fa-boxes-stacked"></i>
+                        </div>
+                    </div>
+                </div>
 
-                    <tbody>
-                        {filteredProducts.length > 0 ? (
-                            filteredProducts.map(product => {
-                                const productId = product.productId || product._id;
+                <div className="bg-white border border-blue-100 rounded-2xl p-5 shadow-sm">
+                    <div className="flex items-center justify-between">
+                        <div>
+                            <p className="text-sm text-slate-500 font-medium">Search Results</p>
+                            <h2 className="text-2xl font-bold text-slate-800 mt-2">{filteredProducts.length}</h2>
+                        </div>
+                        <div className="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl">
+                            <i className="fa-solid fa-magnifying-glass-chart"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-                                return (
-                                    <tr key={product._id} className="border-t">
-                                        <td className="p-4">
-                                            <div className="flex items-center gap-3 min-w-53">
-                                                <img
-                                                    src={product.images?.[0] || product.thumbnail}
-                                                    alt={product.title}
-                                                    onError={e => {
-                                                        e.currentTarget.onerror = null;
-                                                        e.currentTarget.src = "https://placehold.co/100x100?text=No+Image";
-                                                    }}
-                                                    className="w-12 h-12 object-contain"
-                                                />
+            <div className="bg-white border border-blue-100 rounded-2xl shadow-sm overflow-hidden">
+                <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-100">
+                    <div>
+                        <h2 className="font-bold text-slate-800">All Products</h2>
+                        <p className="text-xs text-slate-400 mt-1">
+                            {filteredProducts.length} products displayed
+                        </p>
+                    </div>
+                    <span className="text-xs font-semibold text-blue-600 bg-blue-50 px-3 py-2 rounded-lg">
+                        Product Inventory
+                    </span>
+                </div>
 
-                                                <div>
-                                                    <span className="font-medium">
-                                                        {product.title}
-                                                    </span>
+                <div className="overflow-x-auto">
+                    <table className="w-full text-left min-w-[750px]">
+                        <thead className="bg-slate-50">
+                            <tr>
+                                <th className="px-5 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Product</th>
+                                <th className="px-5 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Category</th>
+                                <th className="px-5 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Price</th>
+                                <th className="px-5 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Stock</th>
+                                <th className="px-5 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Actions</th>
+                            </tr>
+                        </thead>
 
-                                                    <div className="flex items-center gap-2 mt-1">
-                                                        <span className="text-xs text-gray-500">
-                                                            ID: {productId}
-                                                        </span>
+                        <tbody className="divide-y divide-slate-100">
+                            {filteredProducts.length > 0 ? (
+                                filteredProducts.map(product => {
+                                    const productId = product.productId || product._id;
 
-                                                        <button
-                                                            type="button"
-                                                            onClick={() => handleCopyId(productId)}
-                                                            title="Copy Product ID"
-                                                            className="text-gray-400 hover:text-purple-600"
-                                                        >
-                                                            <i className="fa-regular fa-copy"></i>
-                                                        </button>
+                                    return (
+                                        <tr key={product._id} className="hover:bg-blue-50/40 transition">
+                                            <td className="px-5 py-4">
+                                                <div className="flex items-center gap-3 min-w-64">
+                                                    <div className="w-14 h-14 shrink-0 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center p-1">
+                                                        <img
+                                                            src={product.images?.[0] || product.thumbnail}
+                                                            alt={product.title}
+                                                            onError={e => {
+                                                                e.currentTarget.onerror = null;
+                                                                e.currentTarget.src = "https://placehold.co/100x100?text=No+Image";
+                                                            }}
+                                                            className="w-full h-full object-contain"
+                                                        />
+                                                    </div>
+
+                                                    <div className="min-w-0">
+                                                        <p className="font-semibold text-slate-800 text-sm line-clamp-2">
+                                                            {product.title}
+                                                        </p>
+                                                        <div className="flex items-center gap-2 mt-1.5">
+                                                            <span className="text-xs text-slate-400">
+                                                                ID: {productId}
+                                                            </span>
+                                                            <button
+                                                                type="button"
+                                                                onClick={() => handleCopyId(productId)}
+                                                                title="Copy Product ID"
+                                                                className="text-slate-400 hover:text-blue-600 transition"
+                                                            >
+                                                                <i className="fa-regular fa-copy"></i>
+                                                            </button>
+                                                        </div>
                                                     </div>
                                                 </div>
-                                            </div>
-                                        </td>
+                                            </td>
 
-                                        <td className="p-4 capitalize">
-                                            {product.category}
-                                        </td>
+                                            <td className="px-5 py-4">
+                                                <span className="inline-flex bg-blue-50 text-blue-700 px-3 py-1.5 rounded-lg text-xs font-semibold capitalize">
+                                                    {product.category}
+                                                </span>
+                                            </td>
 
-                                        <td className="p-4">
-                                            {formatPrice(product.price, "INR")}
-                                        </td>
+                                            <td className="px-5 py-4">
+                                                <span className="font-bold text-slate-800 text-sm whitespace-nowrap">
+                                                    {formatPrice(product.price, "INR")}
+                                                </span>
+                                            </td>
 
-                                        <td className="p-4">
-                                            {product.stock ?? product.stockQuantity ?? "—"}
-                                        </td>
+                                            <td className="px-5 py-4">
+                                                <span className={`inline-flex items-center gap-1.5 text-xs font-semibold ${Number(product.stock ?? product.stockQuantity) > 0 ? "text-emerald-600" : "text-red-500"}`}>
+                                                    <span className={`w-2 h-2 rounded-full ${Number(product.stock ?? product.stockQuantity) > 0 ? "bg-emerald-500" : "bg-red-500"}`}></span>
+                                                    {product.stock ?? product.stockQuantity ?? "—"}
+                                                </span>
+                                            </td>
 
-                                        <td className="p-4">
-                                            <div className="flex items-center gap-2">
-                                                <button
-                                                    type="button"
-                                                    onClick={() => handleEdit(product)}
-                                                    className="bg-blue-500 hover:bg-blue-600 text-white px-3 py-2 rounded-md text-sm"
-                                                >
-                                                    Edit
-                                                </button>
+                                            <td className="px-5 py-4">
+                                                <div className="flex items-center gap-2">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => handleEdit(product)}
+                                                        className="flex items-center gap-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 px-3 py-2 rounded-lg text-xs font-semibold transition"
+                                                    >
+                                                        <i className="fa-regular fa-pen-to-square"></i>
+                                                        Edit
+                                                    </button>
 
-                                                <button
-                                                    type="button"
-                                                    onClick={() => handleDelete(product._id)}
-                                                    className="bg-red-500 hover:bg-red-600 text-white px-3 py-2 rounded-md text-sm"
-                                                >
-                                                    Delete
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                );
-                            })
-                        ) : (
-                            <tr>
-                                <td colSpan="5" className="text-center py-12">
-                                    <i className="fa-solid fa-box-open text-4xl text-gray-300 mb-3"></i>
-                                    <p className="text-gray-600 font-medium">
-                                        No products found
-                                    </p>
-                                    <p className="text-gray-400 text-sm mt-1">
-                                        Try searching with another Product ID, Category ID, name or brand.
-                                    </p>
-                                </td>
-                            </tr>
-                        )}
-                    </tbody>
-                </table>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => handleDelete(product._id)}
+                                                        className="flex items-center gap-1.5 bg-red-50 hover:bg-red-100 text-red-600 px-3 py-2 rounded-lg text-xs font-semibold transition"
+                                                    >
+                                                        <i className="fa-regular fa-trash-can"></i>
+                                                        Delete
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    );
+                                })
+                            ) : (
+                                <tr>
+                                    <td colSpan="5" className="text-center py-16">
+                                        <div className="w-16 h-16 mx-auto rounded-2xl bg-blue-50 text-blue-400 flex items-center justify-center text-2xl mb-4">
+                                            <i className="fa-solid fa-box-open"></i>
+                                        </div>
+                                        <p className="text-slate-700 font-semibold">No products found</p>
+                                        <p className="text-slate-400 text-sm mt-1">
+                                            Try another Product ID, Category ID, name or brand.
+                                        </p>
+                                    </td>
+                                </tr>
+                            )}
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
             {isModalOpen && (
-                <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-                    <div className="bg-white rounded-xl w-full max-w-2xl p-6 max-h-[90vh] overflow-y-auto">
-                        <div className="flex justify-between items-center mb-6">
-                            <h2 className="text-2xl font-bold text-gray-800">
-                                {editProductId ? "Edit Product" : "Add New Product"}
-                            </h2>
+                <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center z-50 p-3 sm:p-5">
+                    <div className="bg-white rounded-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto shadow-2xl">
+                        <div className="sticky top-0 z-10 bg-white flex justify-between items-center px-5 sm:px-7 py-5 border-b border-slate-100">
+                            <div>
+                                <h2 className="text-xl sm:text-2xl font-bold text-slate-800">
+                                    {editProductId ? "Edit Product" : "Add New Product"}
+                                </h2>
+                                <p className="text-sm text-slate-400 mt-1">
+                                    Enter your product information below.
+                                </p>
+                            </div>
 
                             <button
                                 type="button"
                                 onClick={handleCancel}
-                                className="text-gray-500 text-2xl"
+                                className="w-9 h-9 rounded-lg bg-slate-100 hover:bg-red-50 hover:text-red-500 text-slate-500 transition text-xl"
                             >
                                 &times;
                             </button>
                         </div>
 
-                        <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <form onSubmit={handleSubmit} className="p-5 sm:p-7 grid grid-cols-1 md:grid-cols-2 gap-5">
                             <div>
-                                <label className="block mb-2 font-medium">Product Name</label>
+                                <label className={labelClass}>Product Name</label>
                                 <input
                                     type="text"
                                     name="title"
                                     value={formData.title}
                                     onChange={handleChange}
                                     placeholder="Enter product name"
-                                    className="w-full border rounded-md p-3"
+                                    className={inputClass}
                                 />
                             </div>
 
                             <div>
-                                <label className="block mb-2 font-medium">Brand</label>
+                                <label className={labelClass}>Brand</label>
                                 <input
                                     type="text"
                                     name="brand"
                                     value={formData.brand}
                                     onChange={handleChange}
                                     placeholder="Enter brand"
-                                    className="w-full border rounded-md p-3"
+                                    className={inputClass}
                                 />
                             </div>
 
                             <div>
-                                <label className="block mb-2 font-medium">Price (₹)</label>
+                                <label className={labelClass}>Price (₹)</label>
                                 <input
                                     type="number"
                                     name="price"
                                     value={formData.price}
                                     onChange={handleChange}
                                     placeholder="Enter price in INR"
-                                    className="w-full border rounded-md p-3"
+                                    className={inputClass}
                                 />
                             </div>
 
                             <div>
-                                <label className="block mb-2 font-medium">Discount Percentage</label>
+                                <label className={labelClass}>Discount Percentage</label>
                                 <input
                                     type="number"
                                     name="discountPercentage"
                                     value={formData.discountPercentage}
                                     onChange={handleChange}
                                     placeholder="Enter discount"
-                                    className="w-full border rounded-md p-3"
+                                    className={inputClass}
                                 />
                             </div>
 
                             <div>
-                                <label className="block mb-2 font-medium">Category</label>
+                                <label className={labelClass}>Category</label>
                                 <input
                                     type="text"
                                     name="category"
                                     value={formData.category}
                                     onChange={handleChange}
                                     placeholder="Enter category"
-                                    className="w-full border rounded-md p-3"
+                                    className={inputClass}
                                 />
                             </div>
 
                             <div>
-                                <label className="block mb-2 font-medium">Stock</label>
+                                <label className={labelClass}>Stock</label>
                                 <input
                                     type="number"
                                     name="stock"
                                     value={formData.stock}
                                     onChange={handleChange}
                                     placeholder="Enter stock"
-                                    className="w-full border rounded-md p-3"
+                                    className={inputClass}
                                 />
                             </div>
 
                             <div className="md:col-span-2">
-                                <label className="block mb-2 font-medium">Product Image URL</label>
+                                <label className={labelClass}>Product Image URL</label>
                                 <input
                                     type="url"
                                     name="thumbnail"
                                     value={formData.thumbnail}
                                     onChange={handleChange}
                                     placeholder="Enter image URL"
-                                    className="w-full border rounded-md p-3"
+                                    className={inputClass}
                                 />
                             </div>
 
                             <div className="md:col-span-2">
-                                <label className="block mb-2 font-medium">Description</label>
+                                <label className={labelClass}>Description</label>
                                 <textarea
                                     rows="4"
                                     name="description"
                                     value={formData.description}
                                     onChange={handleChange}
                                     placeholder="Enter product description"
-                                    className="w-full border rounded-md p-3 resize-none"
+                                    className={`${inputClass} resize-none`}
                                 />
                             </div>
 
-                            <div className="md:col-span-2 flex justify-end gap-3">
-                                {formError && (
-                                    <p className="text-red-500">{formError}</p>
-                                )}
+                            {formError && (
+                                <div className="md:col-span-2 bg-red-50 border border-red-100 text-red-600 rounded-xl px-4 py-3 text-sm">
+                                    <i className="fa-solid fa-circle-exclamation mr-2"></i>
+                                    {formError}
+                                </div>
+                            )}
 
+                            <div className="md:col-span-2 flex flex-col-reverse sm:flex-row justify-end gap-3 pt-3 border-t border-slate-100">
                                 <button
                                     type="button"
                                     onClick={handleCancel}
-                                    className="px-5 py-3 border rounded-md"
+                                    className="px-5 py-3 border border-slate-200 text-slate-600 hover:bg-slate-50 rounded-xl text-sm font-semibold transition"
                                 >
                                     Cancel
                                 </button>
@@ -489,9 +559,19 @@ function AdminProducts() {
                                 <button
                                     type="submit"
                                     disabled={saving}
-                                    className="px-5 py-3 bg-purple-600 text-white rounded-md"
+                                    className="px-5 py-3 bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white rounded-xl text-sm font-semibold shadow-sm shadow-blue-200 transition"
                                 >
-                                    {saving ? "Saving..." : "Save Product"}
+                                    {saving ? (
+                                        <>
+                                            <i className="fa-solid fa-spinner fa-spin mr-2"></i>
+                                            Saving...
+                                        </>
+                                    ) : (
+                                        <>
+                                            <i className="fa-solid fa-check mr-2"></i>
+                                            Save Product
+                                        </>
+                                    )}
                                 </button>
                             </div>
                         </form>
