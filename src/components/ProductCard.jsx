@@ -13,9 +13,14 @@ function ProductCard({ product }) {
         .replace(/^_+|_+$/g, "");
 
     const productId = product.productId || product._id || product.id;
+    const stock = Number(product.stock ?? 0);
+    const isOutOfStock = stock <= 0;
 
     const handleAddToCart = (e) => {
         e.stopPropagation();
+
+        if (isOutOfStock) return;
+
         addToCart(product, 1);
     };
 
@@ -52,6 +57,13 @@ function ProductCard({ product }) {
                 <span className="absolute left-2 top-2 rounded-md bg-blue-600 px-2 py-1 text-[9px] font-semibold text-white sm:text-xs">
                     ShopMart
                 </span>
+                {isOutOfStock && (
+                    <span className="absolute inset-0 flex items-center justify-center bg-white/60">
+                        <span className="rounded-lg bg-slate-900 px-3 py-2 text-xs font-bold text-white sm:text-sm">
+                            OUT OF STOCK
+                        </span>
+                    </span>
+                )}
             </div>
 
             <div className="mt-3 min-w-0 flex-1 sm:mt-4">
@@ -75,16 +87,32 @@ function ProductCard({ product }) {
             </div>
 
             <div className="mt-3 flex min-w-0 items-center justify-between gap-2 border-t border-slate-100 pt-3 sm:mt-4">
-                <span className="min-w-0 truncate text-xs font-bold text-blue-600 sm:text-base">
-                    {formatPrice(product.price, product.currency || "INR")}
-                </span>
+                <div className="min-w-0">
+                    <span className="block truncate text-xs font-bold text-blue-600 sm:text-base">
+                        {formatPrice(product.price, product.currency || "INR")}
+                    </span>
+                    {!isOutOfStock && stock <= 5 && (
+                        <span className="mt-1 block text-[10px] font-semibold text-orange-600 sm:text-xs">
+                            Only {stock} left
+                        </span>
+                    )}
+                </div>
                 <button
                     type="button"
                     onClick={handleAddToCart}
-                    className="inline-flex shrink-0 items-center justify-center gap-1 rounded-lg bg-blue-600 px-2.5 py-2 text-xs font-semibold text-white transition hover:bg-blue-700 active:scale-95 sm:gap-2 sm:px-4 sm:text-sm"
+                    disabled={isOutOfStock}
+                    className={`inline-flex shrink-0 items-center justify-center gap-1 rounded-lg px-2.5 py-2 text-xs font-semibold text-white transition sm:gap-2 sm:px-4 sm:text-sm ${
+                        isOutOfStock
+                            ? "cursor-not-allowed bg-slate-400"
+                            : "bg-blue-600 hover:bg-blue-700 active:scale-95"
+                    }`}
                 >
-                    <i className="fa-solid fa-cart-shopping"></i>
-                    Add
+                    {isOutOfStock ? "Out of Stock" : (
+                        <>
+                            <i className="fa-solid fa-cart-shopping"></i>
+                            Add
+                        </>
+                    )}
                 </button>
             </div>
         </div>
