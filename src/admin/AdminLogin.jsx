@@ -1,102 +1,102 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
+import { useRef, useState } from "react";
 import { useAdmin } from "../Context/AdminContext";
 
 function AdminLogin() {
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
-    const [error, setError] = useState("");
-    const [loading, setLoading] = useState(false);
-
-    const { loginAdmin } = useAdmin();
     const navigate = useNavigate();
+    const location = useLocation();
+    const emailRef = useRef(null);
+    const { loginAdmin } = useAdmin();
+    const [showPassword, setShowPassword] = useState(false);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState("");
 
-    const handleSubmit = async (e) => {
+    const handleLogin = async (e) => {
         e.preventDefault();
+        const formData = new FormData(e.currentTarget);
+        const email = formData.get("email")?.trim();
+        const password = formData.get("password");
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-        setError("");
+        if (!emailPattern.test(email)) {
+            setError("Please enter a complete email address.");
+            emailRef.current?.focus();
+            return;
+        }
+
         setLoading(true);
+        setError("");
 
         try {
             await loginAdmin(email, password);
-
-            navigate("/admin", { replace: true });
+            navigate(location.state?.from || "/admin", { replace: true });
         } catch (err) {
-            setError(err.message || "Invalid email or password");
+            setError(err.message || "Admin login failed");
         } finally {
             setLoading(false);
         }
     };
 
+    const inputClass = "w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100";
+
     return (
-        <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4 py-8">
-            <div className="w-full max-w-md bg-white rounded-2xl shadow-lg p-8">
-                <div className="text-center mb-8">
-                    <h1 className="text-3xl font-bold text-blue-600">
-                        ShopMart
-                    </h1>
+        <div className="flex min-h-screen items-center justify-center bg-[#f1f6ff] px-4 py-10">
+            <div className="w-full max-w-md">
+                <div className="mb-7 text-center">
+                    <Link to="/" className="inline-block text-3xl font-extrabold tracking-tight text-blue-600">
+                        ShopMart<span className="text-slate-800">.</span>
+                    </Link>
+                    <p className="mt-2 text-sm text-slate-500">Admin Dashboard Access</p>
+                </div>
 
-                    <h2 className="text-2xl font-semibold text-gray-800 mt-5">
-                        Admin Login
-                    </h2>
+                <div className="rounded-2xl border border-blue-100 bg-white p-6 shadow-sm sm:p-9">
+                    <div className="mb-7 text-center">
+                        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-2xl text-blue-600">
+                            <i className="fa-solid fa-user-shield"></i>
+                        </div>
+                        <h1 className="text-2xl font-bold text-slate-900">Admin Login</h1>
+                        <p className="mt-2 text-sm text-slate-500">Login to your ShopMart admin panel</p>
+                    </div>
 
-                    <p className="text-gray-500 text-sm mt-2">
-                        Sign in to access your admin dashboard
+                    <form onSubmit={handleLogin} className="space-y-5">
+                        <div>
+                            <label className="mb-2 block text-sm font-semibold text-slate-700">Admin Email Address</label>
+                            <input ref={emailRef} type="text" name="email" placeholder="Enter your admin email" required className={inputClass} />
+                        </div>
+
+                        <div>
+                            <div className="mb-2 flex items-center justify-between gap-2">
+                                <label className="block text-sm font-semibold text-slate-700">Password</label>
+                                <span className="text-xs font-semibold text-blue-600 sm:text-sm">Admin Only</span>
+                            </div>
+                            <div className="relative">
+                                <input type={showPassword ? "text" : "password"} name="password" placeholder="Enter your password" required className={`${inputClass} pr-12`} />
+                                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-blue-600" aria-label={showPassword ? "Hide password" : "Show password"}>
+                                    <i className={`fa-solid ${showPassword ? "fa-eye-slash" : "fa-eye"}`}></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        {error && <div role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-600">{error}</div>}
+
+                        <button type="submit" disabled={loading} className="w-full rounded-xl bg-blue-600 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60">
+                            {loading ? "LOGGING IN..." : "LOGIN TO ADMIN"}
+                        </button>
+                    </form>
+
+                    <div className="my-6 flex items-center gap-3">
+                        <div className="h-px flex-1 bg-slate-100"></div>
+                        <span className="text-xs text-slate-400">AUTHORIZED ACCESS ONLY</span>
+                        <div className="h-px flex-1 bg-slate-100"></div>
+                    </div>
+
+                    <p className="text-center text-sm text-slate-600">
+                        Want to visit the store?{" "}
+                        <Link to="/" className="font-bold text-blue-600 transition hover:text-blue-800">Go to ShopMart</Link>
                     </p>
                 </div>
 
-                <form onSubmit={handleSubmit} className="space-y-5">
-
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">
-                            Email Address
-                        </label>
-
-                        <input
-                            type="email"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            placeholder="Enter admin email"
-                            required
-                            className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
-                        />
-                    </div>
-
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">
-                            Password
-                        </label>
-
-                        <input
-                            type="password"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            placeholder="Enter your password"
-                            required
-                            className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
-                        />
-                    </div>
-
-                    {error && (
-                        <div className="bg-red-50 border border-red-200 text-red-600 text-sm rounded-lg px-4 py-3">
-                            {error}
-                        </div>
-                    )}
-
-                    <button
-                        type="submit"
-                        disabled={loading}
-                        className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
-                    >
-                        {loading ? "Signing in..." : "Login to Dashboard"}
-                    </button>
-
-                </form>
-
-                <p className="text-center text-xs text-gray-400 mt-8">
-                    ShopMart Admin Panel
-                </p>
-
+                <p className="mt-6 text-center text-xs text-slate-400">© ShopMart. All rights reserved.</p>
             </div>
         </div>
     );
