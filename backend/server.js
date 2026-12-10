@@ -28,24 +28,49 @@ app.use(
 
 app.use(express.json());
 
-app.use(
-    session({
-        name: "shopmart.sid",
+ const customerSession = session({
+        name: "shopmart.customer.sid",
         secret: process.env.SESSION_SECRET,
         resave: false,
         saveUninitialized: false,
         store: MongoStore.create({
             mongoUrl: process.env.MONGO_URI,
-            collectionName: "sessions"
+            collectionName: "customer_sessions"
         }),
         cookie: {
             httpOnly: true,
             secure: false,
             sameSite: "lax",
-            maxAge: 1000 * 60 * 60 * 24
+            maxAge: 1000 * 60 * 60 * 24,
+            path: "/"
         }
-    })
-);
+    });
+
+    const adminSession = session({
+        name: "shopmart.admin.sid",
+        secret: process.env.ADMIN_SESSION_SECRET || process.env.SESSION_SECRET,
+        resave:false,
+        saveUninitialized: false,
+        store:MongoStore.create({mongoUrl:process.env.MONGO_URI,
+            collectionName:"admin_sessions"
+        }),
+        cookie:{
+            httpOnly:true,
+            secure:false,
+            sameSite:"lax",
+            maxAge:1000*60*60*24,
+            path: "/"
+        }
+    });
+    
+    app.use("/api/admin", adminSession);
+
+    app.use((req, res, next)=>{
+        if(req.path.startsWith("/api/admin")){
+            return next();
+        }
+        customerSession(req, res, next);
+    });
 
 app.get("/", (req, res) => {
     res.send("ShopMart Backend is running!");
@@ -237,6 +262,104 @@ app.get("/api/me", async (req, res) => {
             message: "Unable to check session"
         });
     }
+});
+
+app.post("/api/admin/login", async (req, res)=>{
+    try{
+        const { email, password} = req.body;
+        if(!email || !password){
+            return res.status(400).json({
+                message: "Email and password are required"
+            });
+        }
+        const user = await User.findOne({
+            email: email.trim().toLowerCase()
+        });
+        if(!user || user.role !=="admin"){
+            return res.status(401).json({
+                message:"Invalid admin credentials"
+            });
+        }
+        const isPasswordCorrect = await bcrypt.compare(password, user.password);
+        if(!isPasswordCorrect){
+            return res.status(401).json({
+                message:"Invalid admin credentials"
+            });
+        }
+        await new Promise((resolve, reject)=>{
+            req.session.regenerate(error =>{
+                if(error) reject(error);
+                else resolve();
+            });
+        });
+
+        req.session.userId = user._id.toString();
+        await new Promise((resolve, reject)=>{
+            req.session.save(error =>{
+                if(error) reject(error);
+                else resolve();
+            });
+        });
+
+        return res.status(200).json({
+            message:"Admin login successful",
+            user:{
+                id:user._id,
+                name: user.name,
+                email:user.email,
+                role:user.role
+            }
+        });
+    }catch(error){
+        console.error("Admin login error:", error);
+        return res.status(500).json({
+            message:"Admin login failed"
+        });
+    }
+});
+
+app.get("/api/admin/me", adminMiddleware, async (req, res)=>{
+    try{
+        const user = await User.findById(req.session.userId).select("-password");
+        if(!user || user.role !=="admin"){
+            return res.status(401).json({
+                message:"Admin not found"
+            });
+        }
+        return res.status(200).json({
+            user: {
+                id: user._id,
+                name: user.name,
+                email:user.email,
+                role:user.role
+            }
+        });
+    }catch(error){
+        console.error("Admin session error:", error);
+        return res.status(500).json({
+            message: "Unable to check admin session"
+        });
+    }
+});
+
+app.post("/api/admin/logout", (req, res)=>{
+    req.session.destroy(error =>{
+        if(error){
+            return res.status(500).json({
+                message: "Admin logout failed"
+            });
+        }
+
+        res.clearCookie("shopmart.admin.sid", {
+            httpOnly: true,
+            secure:false,
+            sameSite:"lax",
+            path:"/"
+        });
+        return res.status(200).json({
+            message:"Admin logout successful"
+        });
+    });
 });
 
 app.get("/api/admin/dashboard", adminMiddleware, async (req, res) => {
@@ -841,7 +964,7 @@ app.post("/api/logout", (req, res) => {
             });
         }
 
-        res.clearCookie("shopmart.sid", {
+        res.clearCookie("shopmart.customer.sid", {
             httpOnly: true,
             secure: false,
             sameSite: "lax",

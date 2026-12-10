@@ -7,6 +7,8 @@ import About from "./Pages/About";
 import Contact from "./Pages/Contact";
 import Footer from "./components/Footer";
 import { CartProvider } from "./Context/CartContext";
+import { AdminProvider } from "./Context/AdminContext";
+import AdminLogin from "./admin/AdminLogin";
 import Signup from "./Pages/Signup";
 import Login from "./Pages/Login";
 import Wishlist from "./Pages/Wishlist";
@@ -34,9 +36,9 @@ function AppLayout() {
       {!isShippingPage && !isAdminPage && <Header />}
 
       <Routes>
-        <Route path="/" element={<Home/>}/>
-        <Route path="/about" element={<About/>}/>
-        <Route path="/contact" element={<Contact/>}/>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
         <Route path="/products" element={<ProductListing />} />
         <Route path="/products/:slug" element={<ProductDetails />} />
         <Route path="/signup" element={<Signup />} />
@@ -47,13 +49,14 @@ function AppLayout() {
         <Route path="/profile" element={<EditProfile />} />
         <Route path="/order-success" element={<OrderSuccess />} />
         <Route path="/my-orders" element={<MyOrders />} />
+        <Route path="/admin/login" element={<AdminLogin />} />
 
-        <Route element={<AdminRoute><AdminLayout/></AdminRoute>}>
+        <Route element={<AdminRoute><AdminLayout /></AdminRoute>}>
           <Route path="/admin" element={<AdminDashboard />} />
-          <Route path="/admin/products" element={<AdminProducts/>} />
-          <Route path="/admin/orders" element={<AdminOrders/>}/>
-          <Route path="/admin/customers" element={<AdminCustomers/>}/>
-          <Route path="/admin/categories" element={<AdminCategories/>}/>
+          <Route path="/admin/products" element={<AdminProducts />} />
+          <Route path="/admin/orders" element={<AdminOrders />} />
+          <Route path="/admin/customers" element={<AdminCustomers />} />
+          <Route path="/admin/categories" element={<AdminCategories />} />
         </Route>
       </Routes>
 
@@ -64,11 +67,14 @@ function AppLayout() {
 
 function App() {
   return (
-    <CartProvider>
-      <BrowserRouter>
-        <AppLayout />
-      </BrowserRouter>
-    </CartProvider>
+    <BrowserRouter>
+      <CartProvider>
+        <AdminProvider>
+          <AppLayout />
+        </AdminProvider>
+      </CartProvider>
+    </BrowserRouter>
   );
 }
+
 export default App;
