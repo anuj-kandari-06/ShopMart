@@ -163,11 +163,9 @@ function Shipping() {
     return (
         <div className="min-h-screen bg-[#f1f6ff] px-4 py-6 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-7xl">
-
-                {/* Header */}
                 <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
                     <Link to="/" className="text-3xl font-extrabold tracking-tight text-blue-600">
-                        ShopMart<span className="text-slate-800">.</span>
+                        ShopMart
                     </Link>
 
                     <div className="flex items-center gap-2 text-sm font-medium text-slate-500">
@@ -176,7 +174,6 @@ function Shipping() {
                     </div>
                 </div>
 
-                {/* Checkout Steps */}
                 <div className="mb-8 flex items-center justify-center gap-3 sm:gap-6">
                     <div className="flex items-center gap-2 text-blue-600">
                         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 text-sm font-bold text-white">1</span>
@@ -208,10 +205,7 @@ function Shipping() {
                 </div>
 
                 <form onSubmit={handlePlaceOrder} className="grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
-
-                    {/* Shipping Form */}
                     <div className="space-y-6 lg:col-span-2">
-
                         <div className="rounded-2xl border border-blue-50 bg-white p-5 shadow-sm sm:p-7">
                             <div className="mb-6 flex items-center gap-3">
                                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
@@ -308,7 +302,6 @@ function Shipping() {
                             </div>
                         </div>
 
-                        {/* Payment Method */}
                         <div className="rounded-2xl border border-blue-50 bg-white p-5 shadow-sm sm:p-7">
                             <div className="mb-6 flex items-center gap-3">
                                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
@@ -360,7 +353,6 @@ function Shipping() {
                         </div>
                     </div>
 
-                    {/* Order Summary */}
                     <div className="rounded-2xl border border-blue-50 bg-white p-5 shadow-sm sm:p-6 lg:sticky lg:top-6">
                         <h2 className="text-lg font-bold text-slate-900">Order Summary</h2>
                         <p className="mt-1 text-xs text-slate-500">
@@ -398,7 +390,6 @@ function Shipping() {
                         </div>
 
                         <div className="my-5 border-t border-dashed border-slate-200"></div>
-
                         <div className="space-y-3 text-sm">
                             <div className="flex justify-between text-slate-500">
                                 <span>Subtotal</span>
@@ -438,13 +429,13 @@ function Shipping() {
                             )}
                         </button>
 
-                        <Link
+                        {/* <Link
                             to="/cart"
                             className="mt-4 flex items-center justify-center gap-2 text-sm font-semibold text-slate-500 transition hover:text-blue-600"
                         >
                             <i className="fa-solid fa-arrow-left"></i>
                             Back to Cart
-                        </Link>
+                        </Link> */}
 
                         <div className="mt-5 flex items-center justify-center gap-2 border-t border-slate-100 pt-4 text-xs text-slate-400">
                             <i className="fa-solid fa-shield-halved text-green-600"></i>

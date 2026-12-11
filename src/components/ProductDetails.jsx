@@ -171,7 +171,7 @@ function ProductDetails() {
 
                 <Helmet>
                     <title>{products.title} | ShopMart</title>
-                    <meta name="description" content={`${products.description} Buy ${products.title} at ShopMart.`} />
+                    <meta name="description" content={`${products.description} Buy ${products.title} at ShopMart`} />
                     <meta name="robots" content="index,follow" />
                     <meta property="og:title" content={`${products.title} | ShopMart`} />
                     <meta property="og:description" content={products.description} />

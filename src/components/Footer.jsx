@@ -1,13 +1,13 @@
 function Footer() {
     return (
-        <footer className="bg-[#f1f6ff] text-slate-600 mt-10 sm:mt-14 border-t border-blue-100">
+        <footer className="bg-[#0F172A] text-slate-600 mt-10 sm:mt-14 border-t border-blue-100">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 md:gap-12">
                     <div>
                         <h2 className="text-2xl font-extrabold text-blue-700 mb-3">
-                            ShopMart<span className="text-slate-800">.</span>
+                            ShopMart
                         </h2>
-                        <p className="text-sm leading-7 max-w-sm text-slate-500">
+                        <p className="text-sm leading-7 max-w-sm text-white">
                             Discover quality products at great prices.
                             Shop your favourites in one place with a smooth
                             and reliable shopping experience.
@@ -15,10 +15,10 @@ function Footer() {
                     </div>
 
                     <div>
-                        <h3 className="text-base font-bold text-slate-800 mb-4">
+                        <h3 className="text-base font-bold text-white mb-4">
                             Quick Links
                         </h3>
-                        <ul className="space-y-3 text-sm">
+                        <ul className="space-y-3 text-sm text-white">
                             <li>
                                 <a href="/" className="hover:text-blue-600 transition-colors">
                                     Home
@@ -43,7 +43,7 @@ function Footer() {
                     </div>
 
                     <div>
-                        <h3 className="text-base font-bold text-slate-800 mb-4">
+                        <h3 className="text-base font-bold text-white mb-4">
                             Follow Us
                         </h3>
                         <div className="flex gap-3">
@@ -60,8 +60,8 @@ function Footer() {
                     </div>
                 </div>
 
-                <div className="border-t border-blue-100 mt-9 pt-5 text-center text-xs sm:text-sm text-slate-500">
-                    © {new Date().getFullYear()} ShopMart. All rights reserved.
+                <div className="border-t border-blue-100 mt-9 pt-5 text-center text-xs sm:text-sm text-white">
+                    © {new Date().getFullYear()} ShopMart All rights reserved.
                 </div>
             </div>
         </footer>

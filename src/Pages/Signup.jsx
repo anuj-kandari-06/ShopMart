@@ -79,7 +79,7 @@ function Signup() {
             <div className="w-full max-w-lg">
                 <div className="mb-7 text-center">
                     <Link to="/" className="inline-block text-3xl font-extrabold tracking-tight text-blue-600">
-                        ShopMart<span className="text-slate-800">.</span>
+                        ShopMart
                     </Link>
                     <p className="mt-2 text-sm text-slate-500">
                         Your everyday shopping destination

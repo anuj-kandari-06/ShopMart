@@ -118,7 +118,7 @@ function MyOrders() {
                 <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
                     <div>
                         <Link to="/" className="text-3xl font-extrabold tracking-tight text-blue-600">
-                            ShopMart<span className="text-slate-800">.</span>
+                            ShopMart
                         </Link>
                         <p className="mt-2 text-sm text-slate-500">
                             Manage and track all your orders.

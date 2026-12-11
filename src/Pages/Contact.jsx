@@ -66,7 +66,7 @@ function Contact() {
                             {
                                 icon: "fa-phone",
                                 title: "Call Us",
-                                detail: "Contact details coming soon"
+                                detail: "+91-9286474198"
                             },
                             {
                                 icon: "fa-clock",
@@ -76,7 +76,7 @@ function Contact() {
                             {
                                 icon: "fa-location-dot",
                                 title: "Our Location",
-                                detail: "Online Shopping Platform"
+                                detail: "Connaught Place, New Delhi, Delhi - 110001, India"
                             }
                         ].map((item, index) => (
                             <div key={index} className="flex items-center gap-4 bg-white border border-blue-100 rounded-2xl p-5 shadow-sm">

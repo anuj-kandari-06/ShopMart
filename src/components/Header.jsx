@@ -94,7 +94,7 @@ function Header() {
                     onClick={closeMenu}
                     className="shrink-0 text-xl font-extrabold tracking-tight text-blue-600 sm:text-2xl lg:text-3xl"
                 >
-                    ShopMart<span className="text-slate-800">.</span>
+                    ShopMart
                 </Link>
 
                 <nav className={`${menuOpen ? "flex" : "hidden"} absolute left-0 top-full z-50 w-full flex-col gap-2 border-b border-blue-100 bg-white p-4 shadow-lg lg:static lg:flex lg:w-auto lg:flex-1 lg:flex-row lg:items-center lg:justify-center lg:gap-2 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none`}>

@@ -38,7 +38,7 @@ function OrderSuccess() {
                 {/* Logo */}
                 <div className="mb-8 text-center">
                     <Link to="/" className="text-3xl font-extrabold tracking-tight text-blue-600">
-                        ShopMart<span className="text-slate-800">.</span>
+                        ShopMart
                     </Link>
                 </div>
 
