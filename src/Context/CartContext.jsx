@@ -8,6 +8,28 @@ const getProductKey = (product) => {
     return `${source}-${product.id || product._id}`;
 };
 
+const mergeCartItems = (serverItems = [], guestItems = []) => {
+    const mergedItems = [...serverItems];
+
+    guestItems.forEach((guestItem) => {
+        const guestKey = getProductKey(guestItem);
+        const existingIndex = mergedItems.findIndex(
+            (item) => getProductKey(item) === guestKey
+        );
+
+        if (existingIndex !== -1) {
+            mergedItems[existingIndex] = {
+                ...mergedItems[existingIndex],
+                quantity: (mergedItems[existingIndex].quantity || 1) + (guestItem.quantity || 1)
+            };
+        } else {
+            mergedItems.push(guestItem);
+        }
+    });
+
+    return mergedItems;
+};
+
 export function CartProvider({ children }) {
     const [cartItems, setCartItems] = useState([]);
     const [wishlistItems, setWishlistItems] = useState([]);
@@ -28,20 +50,36 @@ export function CartProvider({ children }) {
             const requestId = ++loadRequestId.current;
             setDataLoaded(false);
 
+            const readGuestItems = (key) => {
+                try {
+                    const items = JSON.parse(localStorage.getItem(key) || "[]");
+                    return Array.isArray(items) ? items : [];
+                } catch {
+                    return [];
+                }
+            };
+
+            const guestCart = readGuestItems("shopmart-cart");
+            const guestWishlist = readGuestItems("shopmart-wishlist");
+
             try {
                 const meResponse = await fetch(`${API_URL}/api/me`, {
                     credentials: "include"
                 });
 
-                if (!meResponse.ok) {
+                if (meResponse.status === 401) {
                     if (active && requestId === loadRequestId.current) {
                         setUserId(null);
                         setCurrentUser(null);
-                        setCartItems([]);
-                        setWishlistItems([]);
+                        setCartItems(guestCart);
+                        setWishlistItems(guestWishlist);
                         setDataLoaded(true);
                     }
                     return;
+                }
+
+                if (!meResponse.ok) {
+                    throw new Error("Unable to verify user");
                 }
 
                 const meData = await meResponse.json();
@@ -60,11 +98,25 @@ export function CartProvider({ children }) {
                 }
 
                 const data = await response.json();
+                const serverCart = Array.isArray(data.cartItems) ? data.cartItems : [];
+                const serverWishlist = Array.isArray(data.wishlistItems) ? data.wishlistItems : [];
+                const mergedCart = mergeCartItems(serverCart, guestCart);
+                const mergedWishlist = [...serverWishlist];
+
+                guestWishlist.forEach((guestItem) => {
+                    const exists = mergedWishlist.some(
+                        (item) => getProductKey(item) === getProductKey(guestItem)
+                    );
+
+                    if (!exists) {
+                        mergedWishlist.push(guestItem);
+                    }
+                });
 
                 if (active && requestId === loadRequestId.current) {
                     setCurrentUser(meData.user);
-                    setCartItems(Array.isArray(data.cartItems) ? data.cartItems : []);
-                    setWishlistItems(Array.isArray(data.wishlistItems) ? data.wishlistItems : []);
+                    setCartItems(mergedCart);
+                    setWishlistItems(mergedWishlist);
                     setUserId(loggedInUserId);
                     setDataLoaded(true);
                 }
@@ -74,8 +126,8 @@ export function CartProvider({ children }) {
                 if (active && requestId === loadRequestId.current) {
                     setUserId(null);
                     setCurrentUser(null);
-                    setCartItems([]);
-                    setWishlistItems([]);
+                    setCartItems(guestCart);
+                    setWishlistItems(guestWishlist);
                     setDataLoaded(true);
                 }
             }
@@ -91,6 +143,13 @@ export function CartProvider({ children }) {
             window.removeEventListener("wishlist-refresh", loadUserData);
         };
     }, []);
+
+    useEffect(() => {
+        if (!dataLoaded || userId) return;
+
+        localStorage.setItem("shopmart-cart", JSON.stringify(cartItems));
+        localStorage.setItem("shopmart-wishlist", JSON.stringify(wishlistItems));
+    }, [cartItems, wishlistItems, userId, dataLoaded]);
 
     useEffect(() => {
         if (!dataLoaded || !userId) return;
@@ -111,6 +170,9 @@ export function CartProvider({ children }) {
 
                 if (!response.ok) {
                     console.error("Cart save failed:", response.status);
+                }else{
+                    localStorage.removeItem("shopmart-cart");
+                    localStorage.removeItem("shopmart-wishlist");
                 }
             } catch (error) {
                 if (error.name !== "AbortError") {
@@ -192,7 +254,17 @@ export function CartProvider({ children }) {
     };
 
     return (
-        <CartContext.Provider value={{ cartItems, addToCart, removeFromCart, decreaseQuantity, wishlistItems, toggleWishlist, clearCart, currentUser, dataLoaded }}>
+        <CartContext.Provider value={{
+            cartItems,
+            addToCart,
+            removeFromCart,
+            decreaseQuantity,
+            wishlistItems,
+            toggleWishlist,
+            clearCart,
+            currentUser,
+            dataLoaded
+        }}>
             {children}
         </CartContext.Provider>
     );

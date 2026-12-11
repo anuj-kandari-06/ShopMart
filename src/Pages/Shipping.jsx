@@ -11,7 +11,7 @@ function Shipping() {
     const [error, setError] = useState("");
 
     const navigate = useNavigate();
-    const { cartItems, clearCart } = useCart();
+    const { cartItems, clearCart, dataLoaded } = useCart();
 
     const getPriceInINR = (item) => {
         const price = Number(item.price) || 0;
@@ -65,6 +65,7 @@ function Shipping() {
         e.preventDefault();
 
         if (placingOrder) return;
+        if(!dataLoaded) return;
 
         if (cartItems.length === 0) {
             alert("Your cart is empty");
@@ -131,7 +132,7 @@ function Shipping() {
 
     const inputClass = "w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100";
 
-    if (loading) {
+    if (loading || !dataLoaded) {
         return (
             <div className="flex min-h-screen items-center justify-center bg-[#f1f6ff]">
                 <div className="text-center">
